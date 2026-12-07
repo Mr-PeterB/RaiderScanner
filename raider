@@ -258,11 +258,11 @@ echo -e "${blue}
 ██╔══██╗██╔══██║██║██║  ██║██╔══╝  ██╔══██╗    ╚════██║██║     ██╔══██║██║╚██╗██║██║╚██╗██║██╔══╝  ██╔══██╗
 ██║  ██║██║  ██║██║██████╔╝███████╗██║  ██║    ███████║╚██████╗██║  ██║██║ ╚████║██║ ╚████║███████╗██║  ██║
 ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝╚═════╝ ╚══════╝╚═╝  ╚═╝    ╚══════╝ ╚═════╝╚═╝  ╚═╝╚═╝  ╚═══╝╚═╝  ╚═══╝╚══════╝╚═╝  ╚═╝${fcyan}
-                                                                                                _____  ___  
-                                                                                         __   _|___ / ( _ ) 
-                                                                                         \ \ / / |_ \ / _ \ 
-                                                                                          \ V / ___) | (_) |
-                                                                                           \_/ |____(_)___/                                                                                                  
+                                                                                                _____ ___  
+                                                                                         __   _|___ // _ \ 
+                                                                                         \ \ / / |_ \ (_) |
+                                                                                          \ V / ___) \__, |
+                                                                                           \_/ |____(_)/_/                                                                                                  
 ${red}
                                         ⠀⠀⠀⠀⠀⠀⠀⣠⣤⡀⠀⠀⢀⣤⣀⠀⠀⠀⠀⠀⠀⠀
                                         ⠀⠀⠀⠀⠀⣠⣾⣿⡿⠁⠀⠀⠈⢿⣿⣷⣄⠀⠀⠀⠀⠀
@@ -282,7 +282,7 @@ ${red}
 ${endc}"
 sleep 2
 # ANSI Shadow
-# https://patorjk.com/software/taag/#p=display&h=2&v=3&f=Standard&t=v3.8
+# https://patorjk.com/software/taag/#p=display&h=2&v=3&f=Standard&t=v3.9
 }
 
 
@@ -361,7 +361,7 @@ do
         if [ -n "$ports" ];then
 
                 all_down=false
-                nmap -sV -Pn -p$ports -oA $host/tcp/full_tcp_scan $host
+                nmap -sV -Pn -p$ports -oA $host/tcp/full_tcp_scan $host -n
                 #nmap -p$ports -Pn --script "(default or vuln or version) and safe" -oA $host/tcp/safe_scripts $host
                 #nmap -p$ports -Pn --script "(default or vuln or version or external or discovery) and safe" -oA $host/tcp/safe_scripts $host
                 #nmap --script "(vuln and safe)" -Pn -p$ports -oA $host/tcp/script_vuln $host
@@ -726,7 +726,7 @@ sleep 3
 
 # eyewitness
 
-awk '{print $1}' what_web/http*results_no_color.txt | awk -F "/" '{print $1"/"$2"/"$3}' | sort -u > .eyewitn_file
+awk '{print $1}' what_web/http*results_no_color.txt | awk -F "/" '{print $1"/"$2"/"$3}' | sort -u > /tmp/.eyewitn_file
 
 echo -e "${blue}[*]${endc} Performing Eyewitness Recon"
 
@@ -759,9 +759,9 @@ if [[ -z "$INTERFACE_IP" ]]
 then
         INTERFACE_IP=$(hostname -I | awk '{print $1}')
 fi
-
+cd /tmp
 sudo -u $NON_ROOT_USER eyewitness -f .eyewitn_file --no-prompt --no-dns --max-retries 2 --threads 2 --jitter 2 --delay 2 --timeout 20 -d /var/www/html/eyewitness_results
-
+cd -
 if ! systemctl is-active --quiet apache2; then
     echo -e "${yellow}[!]${endc} Apache2 is not running. Starting Apache2..."
     sudo systemctl start apache2
